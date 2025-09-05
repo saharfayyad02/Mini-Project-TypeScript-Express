@@ -17,6 +17,9 @@ router.post('/', isAuthenticated,courseController.createCourse);
 
 router.patch('/:uid', isAuthenticated, courseController.updateCourse);
 
+router.delete('/:uid', isAuthenticated, courseController.deleteUser);
+
+
 
 
 // router.get('/me', isAuthenticated, userController.getMe);

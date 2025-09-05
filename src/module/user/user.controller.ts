@@ -121,8 +121,7 @@ createCoach = async (req: Request, res: Response, next: NextFunction) => {
     if(user.role ===  "ADMIN") {
       const { name, email, password } = req.body;
       const avatar = req.file ? `/uploads/${req.file.filename}` : undefined;
-      const user = this.service.createUser(name, email, password, avatar);
-      user.role = "COACH"
+      const user = this.service.createUser(name, email, password, avatar,"COACH");
       return res.status(201).json(user);
     }
     else{

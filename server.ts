@@ -2,15 +2,15 @@ import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
-import { userRouter } from './module/user/user.routes';
-import { authRouter } from './module/auth/auth.routes';
-import {isProducation } from './config/app.cofing'
+import { userRouter } from './src/module/user/user.routes';
+import { authRouter } from './src/module/auth/auth.routes';
+import {isProducation } from './src/config/app.cofing'
 import session from 'express-session';
-import { getEnvOrThrow } from './utils/util'
+import { getEnvOrThrow } from './src/utils/util'
 import dotenv from "dotenv";
-import { responseEnhancer } from './middleWare/response.midlleware';
-import { seedAdminUser, UserController } from './module/user/user.controller';
-import { CourseRouter } from './module/course/course.routes';
+import { responseEnhancer } from './src/middleWare/response.midlleware';
+import { seedAdminUser, UserController } from './src/module/user/user.controller';
+import { CourseRouter } from './src/module/course/course.routes';
 
 
 dotenv.config();
