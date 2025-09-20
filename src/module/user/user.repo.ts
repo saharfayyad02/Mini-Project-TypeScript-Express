@@ -1,35 +1,41 @@
+import { userData } from '../../seeds/user.seed';
 import { User } from './user.entity';
 
 export class UserRepository {
-  private users: User[] = [
-    {
-      id: 'u1',
-      name: 'Alice Johnson',
-      email: 'alice@example.com',
-      createdAt: new Date('2025-01-01T10:00:00Z'),
-      updatedAt: new Date('2025-01-01T10:00:00Z'),
-      password: 'hashed-password',
-      role:  'STUDENT'
-    },
-    {
-      id: 'u2',
-      name: 'Bob Smith',
-      email: 'bob@example.com',
-      createdAt: new Date('2025-02-01T12:00:00Z'),
-      updatedAt: new Date('2025-02-01T12:00:00Z'),
-      password: 'hashed-password',
-      role: 'STUDENT'
-    },
-    {
-      id: 'u3',
-      name: 'Charlie Davis',
-      email: 'charlie@example.com',
-      createdAt: new Date('2025-03-01T14:30:00Z'),
-      updatedAt: new Date('2025-03-01T14:30:00Z'),
-      password: 'hashed-password',
-      role:'STUDENT'
-    }
-  ];
+  private users: User[] = [];
+
+  constructor(userDB: User[] = userData){
+    this.users = userDB;
+  }
+
+  //   {
+  //     id: 'u1',
+  //     name: 'Alice Johnson',
+  //     email: 'alice@example.com',
+  //     createdAt: new Date('2025-01-01T10:00:00Z'),
+  //     updatedAt: new Date('2025-01-01T10:00:00Z'),
+  //     password: 'hashed-password',
+  //     role:  'STUDENT'
+  //   },
+  //   {
+  //     id: 'u2',
+  //     name: 'Bob Smith',
+  //     email: 'bob@example.com',
+  //     createdAt: new Date('2025-02-01T12:00:00Z'),
+  //     updatedAt: new Date('2025-02-01T12:00:00Z'),
+  //     password: 'hashed-password',
+  //     role: 'STUDENT'
+  //   },
+  //   {
+  //     id: 'u3',
+  //     name: 'Charlie Davis',
+  //     email: 'charlie@example.com',
+  //     createdAt: new Date('2025-03-01T14:30:00Z'),
+  //     updatedAt: new Date('2025-03-01T14:30:00Z'),
+  //     password: 'hashed-password',
+  //     role:'STUDENT'
+  //   }
+  // ];
   private idCounter = 1;
 
   findAll(): User[] {

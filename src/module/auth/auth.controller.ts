@@ -62,9 +62,10 @@ export class AuthController {
     req:Request<StringObject,StringObject,LoginDTO >, 
     res:Response <LoginResponseDtoJWT | string>){
        const payloadData = zodValidation(loginDTOSchema,req.body,"AUTH");
-       console.log(payloadData)
+       console.log('login jwt payload',payloadData)
+       
        const userData =  await this.Authservice.login(payloadData);
-        console.log(userData)
+        console.log('login jwt user data',userData)
        if(!userData){
         res.status(HttpErrorStatus.BadRequest).send('Invalid Credentials');
         return;
