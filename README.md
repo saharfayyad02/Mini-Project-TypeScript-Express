@@ -41,53 +41,32 @@ cp .env.example .env
 # Provide MySQL & MongoDB connection strings, JWT secret, port, etc.
 
 # Run in development mode  
-npm run start:dev
-
-# Build for production  
-npm run build  
-npm run start:prod
+npm run dev
 
 # Run tests  
-npm run test        # unit tests  
-npm run test:e2e    # integration/end-to-end tests  
-npm run test:cov    # coverage report  
+- npm run test        # unit tests  
 
 # ✅ Usage
 
-**Admin users register and assign roles; Coaches can create/manage courses; Students can enroll and access courses.**
+- Admin users register and assign roles; Coaches can create/manage courses; Students can enroll and access courses.
 
-Authentication via JWT; Role-based access ensures users only access permitted operations.
+- Authentication via JWT; Role-based access ensures users only access permitted operations.
 
-The modular architecture allows extending with new modules (e.g., assessments, certifications) by following the folder-pattern.
+- The modular architecture allows extending with new modules (e.g., assessments, certifications) by following the folder-pattern.
 
-Use Postman or Swagger (if integrated) to call endpoints with proper authentication.
+- Use Postman or Swagger (if integrated) to call endpoints with proper authentication.
 
-🔍 Why this project?
+# 🔍 Why this project?
 
 This project demonstrates:
 
-End-to-end backend development expertise including API design, data modeling, role management, and testing.
+- End-to-end backend development expertise including API design, data modeling, role management, and testing.
 
-Ability to integrate SQL and NoSQL databases in a unified system.
+- Ability to integrate SQL and NoSQL databases in a unified system.
 
-Adherence to backend best-practices: clean architecture, modularity, repository pattern, DTO validation, and comprehensive testing.
-
-📂 Extend & Customize
-
-Add new modules (e.g., feedback, payment, notifications) easily.
-
-Integrate caching (e.g., Redis), message queues (e.g., RabbitMQ) or microservices architecture for scale.
-
-Add API documentation (Swagger) or deploy with Docker/Kubernetes.
-
-🧪 Testing Strategy
-
-Unit tests cover service/business logic and repository layers.
-
-Integration tests cover full API endpoints and flows (authentication → role check → module operation).
-
-Aim for high code-coverage and maintainable test suites.
+- Adherence to backend best-practices: clean architecture, modularity, repository pattern, DTO validation, and comprehensive testing.
 
 📄 License
 
 MIT License – you’re free to use, modify and extend this project.
+
