@@ -1,11 +1,11 @@
 // user.route.ts - FIXED VERSION
 import { Router } from 'express';
 import { CourseController } from './course.controller';
-import { uploadSingle } from '../../config/multer.config';
 import { isAuthenticated } from '../../middleWare/auth.middleWare';
 
 const router = Router();
 const courseController = new CourseController();
+
 
 // GET /courses
 router.get('/', courseController.getCourses);

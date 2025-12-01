@@ -1,26 +1,31 @@
+import { CourseData } from "../../seeds/course.seed";
 import { Course } from "./course.entity";
 
 export class CourseRepository {
-  private courses: Course[] = [
-    {
-      id: "c1",
-      title: "Intro to AI",
-      description: "Learn the fundamentals of Artificial Intelligence.",
-      image: "ai.png",
-      createdAt: new Date("2025-01-01T10:00:00Z"),
-      updatedAt: new Date("2025-01-01T10:00:00Z"),
-      creatorId: "u1", // ✅ example user (COACH or ADMIN)
-    },
-    {
-      id: "c2",
-      title: "Web Development Bootcamp",
-      description: "Full-stack web development with JavaScript, Node.js, and React.",
-      image: "web.png",
-      createdAt: new Date("2025-02-01T12:00:00Z"),
-      updatedAt: new Date("2025-02-01T12:00:00Z"),
-      creatorId: "u2", // ✅ another example user
-    },
-  ];
+  private courses: Course[] = [];
+
+  constructor(corseDB: Course[] = CourseData){
+    this.courses = corseDB;
+  }
+  //   {
+  //     id: "c1",
+  //     title: "Intro to AI",
+  //     description: "Learn the fundamentals of Artificial Intelligence.",
+  //     image: "ai.png",
+  //     createdAt: new Date("2025-01-01T10:00:00Z"),
+  //     updatedAt: new Date("2025-01-01T10:00:00Z"),
+  //     creatorId: "u1", // ✅ example user (COACH or ADMIN)
+  //   },
+  //   {
+  //     id: "c2",
+  //     title: "Web Development Bootcamp",
+  //     description: "Full-stack web development with JavaScript, Node.js, and React.",
+  //     image: "web.png",
+  //     createdAt: new Date("2025-02-01T12:00:00Z"),
+  //     updatedAt: new Date("2025-02-01T12:00:00Z"),
+  //     creatorId: "u2", // ✅ another example user
+  //   },
+  // ];
 
   private idCounter = this.courses.length + 1;
 
@@ -32,6 +37,10 @@ export class CourseRepository {
   // Get course by ID
   findById(id: string): Course | undefined {
     return this.courses.find((course) => course.id === id);
+  }
+
+   findByTitle(title: string): Course | undefined {
+    return this.courses.find((course) => course.title === title);
   }
 
   // Create new course

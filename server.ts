@@ -15,12 +15,11 @@ import { CourseRouter } from './src/module/course/course.routes';
 
 dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = getEnvOrThrow("PORT");
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(responseEnhancer);
-seedAdminUser();
 
 
 app. use(
@@ -64,38 +63,7 @@ app.use((req, res, next) => {
     res.status(201).send('created');
   })
 
-  const notFoundPath = path.join(__dirname, 'public', '404.html');
-  const NotFoundPage = fs.readFileSync(notFoundPath, 'utf8');
 
-app.use((req:Request, res:Response) => {
-  if (req.path.startsWith('/api/')) {
-    return res.status(404).json({
-      success: false,
-      message: `Route ${req.method} ${req.path} not found`
-    });
-  }
-
-  Buffer.from(JSON.stringify({
-       alg:"hs256",
-       type:"JWT"
-  })
-  )
-
-//   fs.readFile(notFoundPath, 'utf8', (err, htmlContent) => {
-//     if (err) {
-//       return res
-//         .status(404)
-//         .send(`404 page not found. Requested path: ${req.path}`);
-//     }
-
-    const dynamicHtml = NotFoundPage
-      .replace(/{{requestedPath}}/g, req.path)
-      .replace(/{{method}}/g, req.method)
-      .replace(/{{timestamp}}/g, new Date().toLocaleString());
-
-    res.status(404).send(dynamicHtml);
-  //});
-});
 
 // Error handler (must be last)
 app.use(
@@ -105,6 +73,9 @@ app.use(
   }
 );
 
-app.listen(PORT, () => {
+if(process.env.NODE_ENV !== 'test'){
+  seedAdminUser();
+  app.listen(PORT, () => {
   console.log('app is running on port:', PORT);
 });
+}

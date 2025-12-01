@@ -13,8 +13,9 @@ export class AuthService {
   public async register(payload:RegisterDTO ):Promise<RegesterResponseDto>{
      // hash passward
      const HashValue = await createArgonHash(payload.password);
+     console.log(HashValue,'HashValue')
      // save user data in db
-     const userData =  this._userService.createUser(
+     const userData =  await this._userService.createUser(
       payload.name,
       payload.email,
       HashValue,
@@ -29,7 +30,10 @@ export class AuthService {
     
   public async login(payload: LoginDTO): Promise<LoginResponseDto | null> {
     // find email
-    const foundUser = this._userService.findByEmail(payload.email);
+    const foundUser = await this._userService.findByEmail(payload.email);
+   // console.log(payload.password,'payload.password')
+    //console.log(foundUser.password,'foundUser.password')
+
 
     // if no email => return error
     if (!foundUser) return null;
